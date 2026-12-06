@@ -3,7 +3,7 @@
 <h1 align="center">Ember Code Plugins</h1>
 <p align="center">The official plugin catalogue for <a href="https://github.com/Domin-Studio/Ember-Code">Ember Code</a>.</p>
 
-> **Status:** the plugin runtime is being built (Ember Code roadmap, Phase 4). The registry is empty until the first official plugins ship.
+> **Status:** the plugin runtime works (plugin API 0.2). The first official plugins are in [`plugins/`](plugins/); the registry stays empty until they're signed and released.
 
 ## What's here
 
@@ -21,12 +21,15 @@
 - Every package is checked against its SHA-256. Official packages are also checked against an ed25519 signature from a key pinned in Ember Code.
 - **You aren't limited to this catalogue.** Ember Code can sideload plugins from a local `.ember-plugin` file, a folder, a Git repository or a direct URL. Sideloaded plugins are clearly labelled and always show their permissions before they run.
 
-## Planned official plugins
+## Official plugins
 
-| Plugin | Category | Status |
-|---|---|---|
-| Discord Rich Presence | social | planned (Phase 5) |
-| Claude coding assistant (multi-account) | ai | planned (Phase 5) |
+| Plugin | Id | Category | Permissions | Status |
+|---|---|---|---|---|
+| [Discord Presence](plugins/discord-presence) | `ember.discord-presence` | social | `ipc:discord`, `workspace.read` | source ready, not yet released |
+| [Claude Code](plugins/claude-code) | `ember.claude-code` | ai | `terminal.run`, `ui.commands` | source ready, not yet released |
+
+Each plugin builds for `wasm32-unknown-unknown` (`ember-plugin build && ember-plugin package` with the
+Ember Code plugin tool). CI builds and tests every plugin on each pull request.
 
 ## Contributing
 
