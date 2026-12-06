@@ -29,6 +29,7 @@
 | [Claude Code](plugins/claude-code) | `ember.claude-code` | ai | `terminal.run`, `ui.commands` | source ready, not yet released |
 | [ESLint](plugins/eslint) | `ember.eslint` | linting | `process:vscode-eslint-language-server` | ready, not yet released |
 | [Prettier](plugins/prettier) | `ember.prettier` | formatting | `process:prettier` | ready, not yet released |
+| [Ember Icons](plugins/ember-icons) | `ember.ember-icons` | icons | none | ready, not yet released |
 
 Plugins with code build for `wasm32-unknown-unknown`; ESLint and Prettier are manifest-only (`ember-plugin build && ember-plugin package` with the
 Ember Code plugin tool). CI builds and tests every plugin on each pull request.

@@ -50,6 +50,14 @@ for path in manifests:
             cmd = item.get("command")
             if isinstance(cmd, str) and f"process:{cmd}" not in perms:
                 errors.append(f"{label}: {kind} '{item.get('name')}' runs {cmd} without the permission process:{cmd}")
+    # Icon theme files must exist in the plugin folder.
+    theme = data.get("icon_theme") or {}
+    used = [theme.get(k) for k in ("file", "folder", "folder_open")]
+    for k in ("extensions", "file_names", "folder_names", "folder_names_open"):
+        used += list((theme.get(k) or {}).values())
+    for f in {u for u in used if isinstance(u, str)}:
+        if not (path.parent / f).is_file():
+            errors.append(f"{label}: icon_theme file {f} is missing")
     expected = path.parent.name
     if isinstance(data.get("id"), str) and data["id"].split(".", 1)[-1] != expected:
         errors.append(f"{label}: id '{data['id']}' must end with the folder name '{expected}'")

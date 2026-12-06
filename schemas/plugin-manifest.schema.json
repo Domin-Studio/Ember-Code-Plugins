@@ -345,6 +345,61 @@
           }
         }
       }
+    },
+    "icon_theme": {
+      "description": "File and folder icons, picked in Settings -> Workbench -> File icon theme.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)[^:]+\\.(svg|png)$"
+        },
+        "folder": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)[^:]+\\.(svg|png)$"
+        },
+        "folder_open": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*\\.\\.)[^:]+\\.(svg|png)$"
+        },
+        "extensions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*\\.\\.)[^:]+\\.(svg|png)$"
+          }
+        },
+        "file_names": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*\\.\\.)[^:]+\\.(svg|png)$"
+          }
+        },
+        "folder_names": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*\\.\\.)[^:]+\\.(svg|png)$"
+          }
+        },
+        "folder_names_open": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^(?!/)(?!.*\\.\\.)[^:]+\\.(svg|png)$"
+          }
+        }
+      }
     }
   },
   "$defs": {
