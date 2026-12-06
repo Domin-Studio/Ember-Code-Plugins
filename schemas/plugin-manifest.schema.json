@@ -256,6 +256,95 @@
           }
         }
       }
+    },
+    "language_servers": {
+      "description": "Language servers Ember Code runs for this plugin.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "command",
+          "languages"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "command": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*$",
+            "description": "A program name (not a path), found in the project's node_modules/.bin, then PATH. Needs the permission process:<command>."
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "languages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "additional": {
+            "type": "boolean",
+            "description": "Runs next to the language's main server (a linter)."
+          },
+          "configuration": {
+            "type": "object",
+            "description": "Answers to workspace/configuration. ${rootUri}, ${rootPath}, ${rootName} are filled in; \"${null}\" is null."
+          },
+          "install": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "formatters": {
+      "description": "Formatter programs: the document on stdin, the result on stdout.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "command",
+          "languages"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "command": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-][A-Za-z0-9._-]*$",
+            "description": "A program name (not a path), found in the project's node_modules/.bin, then PATH. Needs the permission process:<command>."
+          },
+          "args": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "${file} is the document's path."
+          },
+          "languages": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "install": {
+            "type": "string"
+          }
+        }
+      }
     }
   },
   "$defs": {

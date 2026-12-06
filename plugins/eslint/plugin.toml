@@ -1,0 +1,42 @@
+manifest_version = 1
+id = "ember.eslint"
+name = "ESLint"
+version = "0.1.0"
+description = "ESLint problems and fixes for JavaScript and TypeScript, using the project's own ESLint and configuration."
+publisher = "ember"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Domin-Studio/Ember-Code-Plugins"
+categories = ["linting"]
+keywords = ["eslint", "javascript", "typescript", "lint"]
+permissions = ["process:vscode-eslint-language-server"]
+
+[engines]
+ember = ">=0.1.0"
+plugin_api = "0.2"
+
+[[language_servers]]
+name = "ESLint"
+command = "vscode-eslint-language-server"
+args = ["--stdio"]
+languages = ["javascript", "javascriptreact", "typescript", "typescriptreact"]
+additional = true
+install = "Install it with: npm install --save-dev vscode-langservers-extracted (or -g), and ESLint itself in the project."
+
+# The settings the ESLint language server asks for (workspace/configuration).
+[language_servers.configuration]
+validate = "on"
+nodePath = "${null}"          # null: use the Node.js running the server
+run = "onType"
+packageManager = "npm"
+useESLintClass = false
+format = false
+quiet = false
+onIgnoredFiles = "off"
+options = {}
+rulesCustomizations = []
+experimental = {}
+problems = { shortenToSingleLine = false }
+workingDirectory = { mode = "auto" }
+codeActionOnSave = { enable = false, mode = "all" }
+codeAction = { disableRuleComment = { enable = true, location = "separateLine", commentStyle = "line" }, showDocumentation = { enable = true } }
+workspaceFolder = { name = "${rootName}", uri = "${rootUri}" }

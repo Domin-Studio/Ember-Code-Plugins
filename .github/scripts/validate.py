@@ -43,6 +43,13 @@ for path in manifests:
         errors.append(f"{label}: invalid TOML: {e}")
         continue
     check(manifest_v, data, label)
+    # Every program a plugin runs must be covered by a process:<command> permission.
+    perms = set(data.get("permissions", []))
+    for kind in ("language_servers", "formatters"):
+        for item in data.get(kind, []):
+            cmd = item.get("command")
+            if isinstance(cmd, str) and f"process:{cmd}" not in perms:
+                errors.append(f"{label}: {kind} '{item.get('name')}' runs {cmd} without the permission process:{cmd}")
     expected = path.parent.name
     if isinstance(data.get("id"), str) and data["id"].split(".", 1)[-1] != expected:
         errors.append(f"{label}: id '{data['id']}' must end with the folder name '{expected}'")
