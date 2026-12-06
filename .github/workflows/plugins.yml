@@ -1,0 +1,33 @@
+name: Build plugins
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy, rustfmt
+      - name: Build, lint and test every plugin
+        run: |
+          set -euo pipefail
+          export CARGO_TARGET_DIR="$PWD/target"
+          for dir in plugins/*/; do
+            [ -f "$dir/Cargo.toml" ] || continue
+            echo "::group::$dir"
+            (cd "$dir" \
+              && cargo fmt --check \
+              && cargo clippy --locked --release --target wasm32-unknown-unknown -- -D warnings \
+              && cargo build --locked --release --target wasm32-unknown-unknown \
+              && cargo test --locked)
+            echo "::endgroup::"
+          done

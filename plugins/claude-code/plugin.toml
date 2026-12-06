@@ -1,0 +1,16 @@
+manifest_version = 1
+id = "ember.claude-code"
+name = "Claude Code"
+version = "0.1.0"
+description = "Runs Anthropic's Claude Code in an Ember Code terminal tab. Sign in with your Claude account inside Claude Code."
+publisher = "ember"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Domin-Studio/Ember-Code-Plugins"
+categories = ["ai"]
+keywords = ["claude", "anthropic", "assistant"]
+entry = "plugin.wasm"
+permissions = ["terminal.run", "ui.commands"]
+
+[engines]
+ember = ">=0.1.0"
+plugin_api = "0.2"

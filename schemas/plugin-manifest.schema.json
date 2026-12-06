@@ -17,14 +17,9 @@
     "version": { "$ref": "#/$defs/semver" },
     "description": { "type": "string", "minLength": 1, "maxLength": 300 },
     "publisher": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["id", "name"],
-      "properties": {
-        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,38}$" },
-        "name": { "type": "string" },
-        "url": { "type": "string", "format": "uri" }
-      }
+      "description": "Publisher id: the part of the plugin id before the dot.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,38}$"
     },
     "license": { "description": "SPDX expression.", "type": "string" },
     "repository": { "type": "string", "format": "uri" },
@@ -34,7 +29,7 @@
       "required": ["ember", "plugin_api"],
       "properties": {
         "ember": { "description": "SemVer range of compatible Ember Code versions, e.g. \">=0.2, <0.4\".", "type": "string" },
-        "plugin_api": { "description": "WIT world version, e.g. \"0.1\".", "type": "string", "pattern": "^\\d+\\.\\d+$" }
+        "plugin_api": { "description": "Plugin API version, e.g. \"0.2\".", "type": "string", "pattern": "^\\d+\\.\\d+$" }
       }
     },
     "platforms": {
@@ -49,7 +44,7 @@
       "maxItems": 3,
       "uniqueItems": true,
       "items": {
-        "enum": ["themes", "icons", "languages", "ai", "productivity", "git", "debugging", "databases", "remote", "formatting", "linting", "testing", "utilities", "social"]
+        "enum": ["themes", "icons", "languages", "ai", "productivity", "git", "debugging", "databases", "remote", "formatting", "linting", "testing", "utilities", "social", "other"]
       }
     },
     "keywords": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 30 } },
