@@ -1,7 +1,7 @@
 manifest_version = 1
 id = "ember.claude-code"
 name = "Claude Code"
-version = "0.1.0"
+version = "0.2.0"
 description = "Runs Anthropic's Claude Code in an Ember Code terminal tab. Sign in with your Claude account inside Claude Code."
 publisher = "ember"
 license = "MIT OR Apache-2.0"
@@ -14,3 +14,9 @@ permissions = ["terminal.run", "ui.commands"]
 [engines]
 ember = ">=0.1.0"
 plugin_api = "0.2"
+
+[[settings]]
+key = "program"
+type = "string"
+title = "Claude Code program"
+description = "Leave empty to run `claude` from PATH, or give the full path to it."

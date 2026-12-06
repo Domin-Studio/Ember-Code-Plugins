@@ -12,13 +12,8 @@ stores credentials, and the plugin doesn't change how Claude Code works or what 
 - **Add commands to the command palette** (`ui.commands`).
 
 ## Setup
-Install Claude Code (see [claude.com/claude-code](https://claude.com/claude-code)). If `claude` isn't on
-your PATH, point the plugin at it:
-
-```toml
-[plugins."ember.claude-code"]
-program = "C:/Users/me/AppData/Roaming/npm/claude.cmd"
-```
+Install Claude Code (see [claude.com/claude-code](https://claude.com/claude-code)). If `claude` isn't on your PATH, set its full path in **Settings → Plugins → Claude Code → Claude
+Code program**.
 
 ## Build
 ```sh

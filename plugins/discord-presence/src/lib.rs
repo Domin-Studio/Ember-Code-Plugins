@@ -69,8 +69,7 @@ impl Guest for DiscordPresence {
     fn activate() -> Vec<Command> {
         if Config::read().client_id.is_empty() {
             host::notify(
-                "Discord Presence needs a Discord application ID: set client_id under \
-                 [plugins.\"ember.discord-presence\"] in settings.toml, then restart Ember Code.",
+                "Discord Presence needs a Discord application ID: add it in Settings → Plugins → \n                 Discord Presence.",
                 false,
             );
         } else {

@@ -1,7 +1,7 @@
 manifest_version = 1
 id = "ember.discord-presence"
 name = "Discord Presence"
-version = "0.1.0"
+version = "0.2.0"
 description = "Shows in Discord that you're coding in Ember Code. File and project names stay private unless you turn them on."
 publisher = "ember"
 license = "MIT OR Apache-2.0"
@@ -14,3 +14,23 @@ permissions = ["ipc:discord", "workspace.read"]
 [engines]
 ember = ">=0.1.0"
 plugin_api = "0.2"
+
+[[settings]]
+key = "client_id"
+type = "string"
+title = "Application ID"
+description = "From the Discord Developer Portal (General Information). Nothing is shown in Discord until this is set."
+
+[[settings]]
+key = "show_file_name"
+type = "boolean"
+title = "Show file name"
+description = "Show the name of the file you're editing instead of just \"Editing\"."
+default = false
+
+[[settings]]
+key = "show_project"
+type = "boolean"
+title = "Show project name"
+description = "Show the name of the open folder."
+default = false
