@@ -1,5 +1,37 @@
-# Ember Code Plugins
+<p align="center"><img src="https://raw.githubusercontent.com/Domin-Studio/Ember-Code/main/assets/brand/ember-icon.svg" width="96" alt="Ember Code logo"></p>
 
-Official plugin catalogue for Ember Code. Pre-alpha — see open pull requests.
+<h1 align="center">Ember Code Plugins</h1>
+<p align="center">The official plugin catalogue for <a href="https://github.com/Domin-Studio/Ember-Code">Ember Code</a>.</p>
 
-Licensed under MIT OR Apache-2.0.
+> **Status:** the plugin runtime is being built (Ember Code roadmap, Phase 4). The registry is empty until the first official plugins ship.
+
+## What's here
+
+| Path | Purpose |
+|---|---|
+| [`registry/index.json`](registry/index.json) | **Source of truth** for the in-app marketplace: every official plugin version with its download URL, SHA-256, signature and permissions |
+| [`schemas/plugin-manifest.schema.json`](schemas/plugin-manifest.schema.json) | Specification of `plugin.toml` |
+| [`schemas/registry-index.schema.json`](schemas/registry-index.schema.json) | Specification of the registry index |
+| [`plugins/`](plugins/) | Source of official plugins, one folder per plugin (`plugins/<name>/plugin.toml`) |
+
+## How the marketplace works
+
+- Ember Code downloads `registry/index.json` over HTTPS, caches it, and works fully offline without it.
+- Packages (`.ember-plugin`) are attached to **GitHub Releases of this repository**. Everything stays on GitHub.
+- Every package is checked against its SHA-256. Official packages are also checked against an ed25519 signature from a key pinned in Ember Code.
+- **You aren't limited to this catalogue.** Ember Code can sideload plugins from a local `.ember-plugin` file, a folder, a Git repository or a direct URL. Sideloaded plugins are clearly labelled and always show their permissions before they run.
+
+## Planned official plugins
+
+| Plugin | Category | Status |
+|---|---|---|
+| Discord Rich Presence | social | planned (Phase 5) |
+| Claude coding assistant (multi-account) | ai | planned (Phase 5) |
+
+## Contributing
+
+Every pull request is validated against the schemas by CI. Changes to `registry/index.json` are made only by the release process after a maintainer approves a plugin release.
+
+## License
+
+MIT OR Apache-2.0, unless a plugin folder states otherwise.
