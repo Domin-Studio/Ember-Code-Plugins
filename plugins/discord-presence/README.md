@@ -16,16 +16,9 @@ Discord needs an application to show a presence for:
 1. In the [Discord Developer Portal](https://discord.com/developers/applications) choose **New
    Application**. Its name (e.g. "Ember Code") is what Discord shows.
 2. Copy the **Application ID** from *General Information*.
-3. In Ember Code run *Preferences: Open Settings File (TOML)* and add:
-
-```toml
-[plugins."ember.discord-presence"]
-client_id = "123456789012345678"
-show_file_name = false   # true: "Editing main.rs" instead of "Editing"
-show_project = false     # true: also "in my-project"
-```
-
-4. Restart Ember Code. Optional: upload an image with the key `ember-code` under **Rich Presence → Art
+3. In Ember Code open **Settings** (`Ctrl+,`) → **Plugins → Discord Presence** and paste it into
+   *Application ID*. *Show file name* and *Show project name* are off by default.
+4. Optional: upload an image with the key `ember-code` under **Rich Presence → Art
    Assets** to show a logo.
 
 Uninstalling the plugin or closing Ember Code clears the presence.
