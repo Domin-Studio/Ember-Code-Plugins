@@ -1,0 +1,23 @@
+manifest_version = 1
+id = "ember.prettier"
+name = "Prettier"
+version = "0.1.0"
+description = "Formats JavaScript, TypeScript, CSS, HTML, JSON, Markdown and YAML with the project's Prettier."
+publisher = "ember"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Domin-Studio/Ember-Code-Plugins"
+categories = ["formatting"]
+keywords = ["prettier", "format", "javascript", "css"]
+permissions = ["process:prettier"]
+
+[engines]
+ember = ">=0.1.0"
+plugin_api = "0.2"
+
+[[formatters]]
+name = "Prettier"
+command = "prettier"
+# --stdin-filepath picks the parser and the project's .prettierrc / .prettierignore.
+args = ["--stdin-filepath", "${file}"]
+languages = ["javascript", "javascriptreact", "typescript", "typescriptreact", "json", "jsonc", "css", "scss", "less", "html", "vue", "markdown", "yaml", "graphql"]
+install = "Install it in the project with: npm install --save-dev prettier (or globally with -g)."
