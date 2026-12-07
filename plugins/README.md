@@ -15,3 +15,4 @@ folder contains:
 | [`claude-code`](claude-code) | Runs Anthropic's Claude Code in a terminal tab |
 | [`eslint`](eslint) | ESLint problems and fixes (runs the project's ESLint language server) |
 | [`prettier`](prettier) | Formats with the project's Prettier |
+| [`ember-icons`](ember-icons) | File and folder icon theme (drawn by `tools/generate.py`) |
