@@ -1,0 +1,19 @@
+manifest_version = 1
+id = "ember.discordjs"
+name = "discord.js Snippets"
+version = "0.1.0"
+description = "Snippets for discord.js v14 bots: client setup, events, slash commands, embeds, buttons and command deployment."
+publisher = "ember"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Domin-Studio/Ember-Code-Plugins"
+categories = ["languages", "productivity"]
+keywords = ["discord", "discord.js", "bot", "snippets", "slash commands"]
+permissions = []
+
+[engines]
+ember = ">=0.1.0"
+plugin_api = "0.5"
+
+[[snippets]]
+languages = ["javascript", "typescript"]
+path = "snippets/discordjs.json"

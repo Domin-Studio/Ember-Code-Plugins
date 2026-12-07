@@ -1,0 +1,98 @@
+{
+  "Output (escaped)": {
+    "prefix": [
+      "ejs"
+    ],
+    "description": "Output a value, HTML-escaped",
+    "body": "<%= ${1:value} %>$0"
+  },
+  "Output (raw)": {
+    "prefix": [
+      "ejsraw"
+    ],
+    "description": "Output unescaped HTML (trusted values only)",
+    "body": "<%- ${1:html} %>$0"
+  },
+  "Scriptlet": {
+    "prefix": [
+      "ejscode"
+    ],
+    "description": "Run JavaScript without output",
+    "body": "<% ${1:code} %>$0"
+  },
+  "Comment": {
+    "prefix": [
+      "ejscomment"
+    ],
+    "description": "A comment that isn't sent to the browser",
+    "body": "<%# ${1:comment} %>$0"
+  },
+  "Include": {
+    "prefix": [
+      "ejsinclude",
+      "include"
+    ],
+    "description": "Include a partial",
+    "body": "<%- include('${1:partials/header}'${2:, { ${3:title} \\}}) %>$0"
+  },
+  "If": {
+    "prefix": [
+      "ejsif"
+    ],
+    "description": "Show markup when a condition holds",
+    "body": [
+      "<% if (${1:condition}) { %>",
+      "\t$0",
+      "<% } %>"
+    ]
+  },
+  "If / else": {
+    "prefix": [
+      "ejsifelse"
+    ],
+    "description": "Two branches of markup",
+    "body": [
+      "<% if (${1:condition}) { %>",
+      "\t$2",
+      "<% } else { %>",
+      "\t$0",
+      "<% } %>"
+    ]
+  },
+  "For each": {
+    "prefix": [
+      "ejsfor",
+      "ejseach"
+    ],
+    "description": "Repeat markup for each item",
+    "body": [
+      "<% ${1:items}.forEach((${2:item}) => { %>",
+      "\t<${3:li}><%= ${2:item}${4:.name} %></${3:li}>$0",
+      "<% }) %>"
+    ]
+  },
+  "Page layout": {
+    "prefix": [
+      "ejspage",
+      "ejshtml"
+    ],
+    "description": "An HTML page with header and footer partials",
+    "body": [
+      "<!DOCTYPE html>",
+      "<html lang=\"${1:en}\">",
+      "<head>",
+      "\t<meta charset=\"utf-8\">",
+      "\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "\t<title><%= ${2:title} %></title>",
+      "</head>",
+      "<body>",
+      "\t<%- include('${3:partials/header}') %>",
+      "\t<main>",
+      "\t\t$0",
+      "\t</main>",
+      "\t<%- include('${4:partials/footer}') %>",
+      "</body>",
+      "</html>"
+    ]
+  }
+}

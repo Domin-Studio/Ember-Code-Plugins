@@ -1,0 +1,85 @@
+{
+  "Create table": {
+    "prefix": ["createtable", "table"],
+    "description": "A table with an auto-increment id and timestamps",
+    "body": [
+      "CREATE TABLE ${1:users} (",
+      "\tid INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,",
+      "\t${2:name} VARCHAR(${3:255}) NOT NULL,",
+      "\t$0",
+      "\tcreated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,",
+      "\tupdated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP",
+      ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+    ]
+  },
+  "Select": {
+    "prefix": ["select", "sel"],
+    "description": "Select rows",
+    "body": ["SELECT ${1:*}", "FROM ${2:users}", "WHERE ${3:id = ?}", "ORDER BY ${4:created_at DESC}", "LIMIT ${5:20};$0"]
+  },
+  "Select with join": {
+    "prefix": ["join", "selectjoin"],
+    "description": "Select from two joined tables",
+    "body": [
+      "SELECT ${1:o.id, u.name}",
+      "FROM ${2:orders} ${3:o}",
+      "${4|INNER JOIN,LEFT JOIN,RIGHT JOIN|} ${5:users} ${6:u} ON ${6}.${7:id} = ${3}.${8:user_id}",
+      "WHERE ${9:1 = 1};$0"
+    ]
+  },
+  "Insert": {
+    "prefix": ["insert", "ins"],
+    "description": "Insert a row",
+    "body": "INSERT INTO ${1:users} (${2:name, email}) VALUES (${3:?, ?});$0"
+  },
+  "Insert or update": {
+    "prefix": ["upsert", "onduplicate"],
+    "description": "Insert, or update when the key exists",
+    "body": [
+      "INSERT INTO ${1:settings} (${2:`key`, value}) VALUES (${3:?, ?})",
+      "ON DUPLICATE KEY UPDATE ${4:value = VALUES(value)};$0"
+    ]
+  },
+  "Update": {
+    "prefix": ["update", "upd"],
+    "description": "Update rows (with a WHERE)",
+    "body": "UPDATE ${1:users} SET ${2:name = ?} WHERE ${3:id = ?};$0"
+  },
+  "Delete": {
+    "prefix": ["delete", "del"],
+    "description": "Delete rows (with a WHERE)",
+    "body": "DELETE FROM ${1:users} WHERE ${2:id = ?};$0"
+  },
+  "Index": {
+    "prefix": ["index", "createindex"],
+    "description": "Add an index",
+    "body": "CREATE ${1|INDEX,UNIQUE INDEX|} ${2:idx_users_email} ON ${3:users} (${4:email});$0"
+  },
+  "Foreign key": {
+    "prefix": ["foreignkey", "fk"],
+    "description": "Add a foreign key",
+    "body": [
+      "ALTER TABLE ${1:orders}",
+      "\tADD CONSTRAINT ${2:fk_orders_user} FOREIGN KEY (${3:user_id})",
+      "\tREFERENCES ${4:users} (${5:id}) ON DELETE ${6|CASCADE,RESTRICT,SET NULL|};$0"
+    ]
+  },
+  "Transaction": {
+    "prefix": ["transaction", "tx"],
+    "description": "Statements that succeed or fail together",
+    "body": ["START TRANSACTION;", "$0", "COMMIT;"]
+  },
+  "Create database": {
+    "prefix": ["createdb", "database"],
+    "description": "A database with full Unicode",
+    "body": "CREATE DATABASE IF NOT EXISTS ${1:app} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;$0"
+  },
+  "Create user": {
+    "prefix": ["createuser", "grant"],
+    "description": "A user with rights on one database",
+    "body": [
+      "CREATE USER '${1:app}'@'${2:localhost}' IDENTIFIED BY '${3:change-me}';",
+      "GRANT ${4:SELECT, INSERT, UPDATE, DELETE} ON ${5:app}.* TO '${1}'@'${2}';$0"
+    ]
+  }
+}

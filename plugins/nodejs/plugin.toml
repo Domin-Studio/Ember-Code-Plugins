@@ -1,0 +1,20 @@
+manifest_version = 1
+id = "ember.nodejs"
+name = "Node.js & npm"
+version = "0.1.0"
+description = "Installed versions on hover in package.json, F12 to a dependency's package.json, npm commands, and Node/Express snippets."
+publisher = "ember"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Domin-Studio/Ember-Code-Plugins"
+categories = ["languages", "productivity"]
+keywords = ["node", "npm", "package.json", "express", "javascript"]
+entry = "plugin.wasm"
+permissions = ["workspace.read", "ui.commands", "terminal.run"]
+
+[engines]
+ember = ">=0.1.0"
+plugin_api = "0.5"
+
+[[snippets]]
+languages = ["javascript", "typescript"]
+path = "snippets/node.json"

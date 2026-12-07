@@ -1,0 +1,78 @@
+{
+  "Express server": {
+    "prefix": ["express", "nodeserver"],
+    "description": "An Express app with JSON parsing and one route",
+    "body": [
+      "const express = require('express');",
+      "",
+      "const app = express();",
+      "app.use(express.json());",
+      "",
+      "app.get('${1:/}', (req, res) => {",
+      "\tres.${2|json({ ok: true }),send('Hello')|};",
+      "});",
+      "",
+      "const port = process.env.PORT || ${3:3000};",
+      "app.listen(port, () => console.log(`Listening on http://localhost:\\${port}`));$0"
+    ]
+  },
+  "Express route": {
+    "prefix": ["route", "approute"],
+    "description": "An Express route handler",
+    "body": ["app.${1|get,post,put,patch,delete|}('${2:/path}', async (req, res) => {", "\t$0", "});"]
+  },
+  "Express router module": {
+    "prefix": ["router"],
+    "description": "A router in its own file",
+    "body": ["const express = require('express');", "", "const router = express.Router();", "", "router.get('${1:/}', (req, res) => {", "\t$0", "});", "", "module.exports = router;"]
+  },
+  "Require": {
+    "prefix": ["req", "require"],
+    "description": "Require a module",
+    "body": "const ${1:name} = require('${2:$1}');$0"
+  },
+  "Import": {
+    "prefix": ["imp", "import"],
+    "description": "Import from a module (ES modules)",
+    "body": "import ${1:{ ${2:name} \\}} from '${3:module}';$0"
+  },
+  "Async main": {
+    "prefix": ["main", "asyncmain"],
+    "description": "An async entry point that reports errors",
+    "body": ["async function main() {", "\t$0", "}", "", "main().catch((error) => {", "\tconsole.error(error);", "\tprocess.exitCode = 1;", "});"]
+  },
+  "Read file": {
+    "prefix": ["readfile", "fsread"],
+    "description": "Read a text file with fs/promises",
+    "body": ["const { readFile } = require('node:fs/promises');", "", "const ${1:text} = await readFile(${2:'file.txt'}, 'utf8');$0"]
+  },
+  "Write file": {
+    "prefix": ["writefile", "fswrite"],
+    "description": "Write a text file with fs/promises",
+    "body": ["const { writeFile } = require('node:fs/promises');", "", "await writeFile(${1:'file.txt'}, ${2:text}, 'utf8');$0"]
+  },
+  "Load .env": {
+    "prefix": ["dotenv", "env"],
+    "description": "Load environment variables from .env (Node 20.6+)",
+    "body": "process.loadEnvFile(${1:'.env'});$0"
+  },
+  "Fetch JSON": {
+    "prefix": ["fetchjson"],
+    "description": "Fetch and parse JSON",
+    "body": [
+      "const response = await fetch(${1:url});",
+      "if (!response.ok) throw new Error(`HTTP \\${response.status}`);",
+      "const ${2:data} = await response.json();$0"
+    ]
+  },
+  "Module exports": {
+    "prefix": ["exp", "moduleexports"],
+    "description": "Export from a CommonJS module",
+    "body": "module.exports = { ${1:name} };$0"
+  },
+  "Try / catch": {
+    "prefix": ["trycatch", "tc"],
+    "description": "A try/catch block",
+    "body": ["try {", "\t$1", "} catch (${2:error}) {", "\t${0:console.error($2);}", "}"]
+  }
+}

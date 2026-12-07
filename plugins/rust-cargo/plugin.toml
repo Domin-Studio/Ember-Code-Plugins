@@ -1,0 +1,16 @@
+manifest_version = 1
+id = "ember.rust-cargo"
+name = "Rust & Cargo"
+version = "0.1.0"
+description = "Locked versions on hover in Cargo.toml (with docs.rs links) and Cargo commands: check, build, run, test, clippy, fmt, doc."
+publisher = "ember"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Domin-Studio/Ember-Code-Plugins"
+categories = ["languages", "productivity"]
+keywords = ["rust", "cargo", "crates", "Cargo.toml", "clippy"]
+entry = "plugin.wasm"
+permissions = ["workspace.read", "ui.commands", "terminal.run"]
+
+[engines]
+ember = ">=0.1.0"
+plugin_api = "0.4"

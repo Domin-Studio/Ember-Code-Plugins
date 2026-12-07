@@ -1,0 +1,25 @@
+{
+  "Express render": {
+    "prefix": [
+      "ejsrender",
+      "res.render"
+    ],
+    "description": "Render a view from an Express route",
+    "body": [
+      "app.get('${1:/}', (req, res) => {",
+      "\tres.render('${2:index}', { ${3:title: 'Home'} });",
+      "});"
+    ]
+  },
+  "Express view engine": {
+    "prefix": [
+      "ejssetup",
+      "viewengine"
+    ],
+    "description": "Use EJS as Express's view engine",
+    "body": [
+      "app.set('view engine', 'ejs');",
+      "app.set('views', path.join(__dirname, '${1:views}'));"
+    ]
+  }
+}

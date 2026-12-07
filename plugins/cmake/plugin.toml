@@ -1,0 +1,41 @@
+manifest_version = 1
+id = "ember.cmake"
+name = "CMake"
+version = "0.1.0"
+description = "CMake commands for C and C++ projects: configure, build, build and run, test with ctest, clean; plus CMakeLists.txt snippets."
+publisher = "ember"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Domin-Studio/Ember-Code-Plugins"
+categories = ["languages", "productivity"]
+keywords = ["cmake", "c++", "c", "ctest", "build"]
+entry = "plugin.wasm"
+permissions = ["workspace.read", "ui.commands", "ui.statusbar", "terminal.run"]
+
+[engines]
+ember = ">=0.1.0"
+plugin_api = "0.5"
+
+[[settings]]
+key = "build_type"
+type = "choice"
+title = "Build type"
+description = "CMAKE_BUILD_TYPE, and the configuration built by multi-config generators."
+default = "Debug"
+options = ["Debug", "Release", "RelWithDebInfo", "MinSizeRel"]
+
+[[settings]]
+key = "build_dir"
+type = "string"
+title = "Build folder"
+description = "Where CMake builds, relative to the open folder."
+default = "build"
+
+[[settings]]
+key = "generator"
+type = "string"
+title = "Generator"
+description = "Passed as -G when configuring, e.g. Ninja. Empty uses CMake's default (Visual Studio on Windows)."
+
+[[snippets]]
+languages = ["cmake"]
+path = "snippets/cmake.json"

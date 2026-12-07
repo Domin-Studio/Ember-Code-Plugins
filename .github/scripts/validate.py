@@ -58,6 +58,26 @@ for path in manifests:
     for f in {u for u in used if isinstance(u, str)}:
         if not (path.parent / f).is_file():
             errors.append(f"{label}: icon_theme file {f} is missing")
+    # Snippet files must exist and be valid JSON snippet objects.
+    for spec in data.get("snippets", []):
+        f = spec.get("path")
+        if not isinstance(f, str):
+            continue
+        file = path.parent / f
+        if not file.is_file():
+            errors.append(f"{label}: snippet file {f} is missing")
+            continue
+        try:
+            snippets = json.loads(file.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            errors.append(f"{label}: {f} is not valid JSON: {e}")
+            continue
+        if not isinstance(snippets, dict) or not snippets:
+            errors.append(f"{label}: {f} must be a non-empty object of snippets")
+            continue
+        for name, snip in snippets.items():
+            if not isinstance(snip, dict) or "prefix" not in snip or "body" not in snip:
+                errors.append(f"{label}: {f}: snippet '{name}' needs a prefix and a body")
     expected = path.parent.name
     if isinstance(data.get("id"), str) and data["id"].split(".", 1)[-1] != expected:
         errors.append(f"{label}: id '{data['id']}' must end with the folder name '{expected}'")

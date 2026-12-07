@@ -34,6 +34,14 @@
 | [Ember Icons](plugins/ember-icons) | `ember.ember-icons` | icons | none | ready, not yet released |
 | [Todo Tree](plugins/todo-tree) | `ember.todo-tree` | productivity | `workspace.read`, `ui.commands`, `ui.statusbar` | ready, not yet released (needs Ember plugin API 0.4) |
 | [Code Runner](plugins/code-runner) | `ember.code-runner` | productivity, languages | `workspace.read`, `ui.commands`, `terminal.run` | ready, not yet released (needs Ember plugin API 0.4) |
+| [Node.js & npm](plugins/nodejs) | `ember.nodejs` | languages, productivity | `workspace.read`, `ui.commands`, `terminal.run` | ready, not yet released (plugin API 0.5) |
+| [discord.js Snippets](plugins/discordjs) | `ember.discordjs` | languages, productivity | none | ready, not yet released (plugin API 0.5) |
+| [EJS](plugins/ejs) | `ember.ejs` | languages, productivity | none | ready, not yet released (plugin API 0.5) |
+| [HTML & CSS Snippets](plugins/html-css) | `ember.html-css` | languages, productivity | none | ready, not yet released (plugin API 0.5) |
+| [Rust & Cargo](plugins/rust-cargo) | `ember.rust-cargo` | languages, productivity | `workspace.read`, `ui.commands`, `terminal.run` | ready, not yet released |
+| [CMake](plugins/cmake) | `ember.cmake` | languages, productivity | `workspace.read`, `ui.commands`, `ui.statusbar`, `terminal.run` | ready, not yet released (plugin API 0.5) |
+| [PHP](plugins/php) | `ember.php` | languages, productivity | `workspace.read`, `ui.commands`, `terminal.run` | unit-tested only, not yet released (plugin API 0.5) |
+| [MySQL](plugins/mysql) | `ember.mysql` | databases | `workspace.read`, `ui.commands`, `terminal.run` | unit-tested only, not yet released (plugin API 0.5) |
 
 Plugins with code build for `wasm32-unknown-unknown`; ESLint and Prettier are manifest-only (`ember-plugin build && ember-plugin package` with the
 Ember Code plugin tool). CI builds and tests every plugin on each pull request.
