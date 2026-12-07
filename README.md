@@ -32,6 +32,8 @@
 | [CSS Peek](plugins/css-peek) | `ember.css-peek` | productivity | `workspace.read` | ready, not yet released |
 | [Python](plugins/python) | `ember.python` | languages, testing | `workspace.read`, `ui.commands`, `ui.statusbar`, `terminal.run`, `process:ruff` | ready, not yet released |
 | [Ember Icons](plugins/ember-icons) | `ember.ember-icons` | icons | none | ready, not yet released |
+| [Todo Tree](plugins/todo-tree) | `ember.todo-tree` | productivity | `workspace.read`, `ui.commands`, `ui.statusbar` | ready, not yet released (needs Ember plugin API 0.4) |
+| [Code Runner](plugins/code-runner) | `ember.code-runner` | productivity, languages | `workspace.read`, `ui.commands`, `terminal.run` | ready, not yet released (needs Ember plugin API 0.4) |
 
 Plugins with code build for `wasm32-unknown-unknown`; ESLint and Prettier are manifest-only (`ember-plugin build && ember-plugin package` with the
 Ember Code plugin tool). CI builds and tests every plugin on each pull request.

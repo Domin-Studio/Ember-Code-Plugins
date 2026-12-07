@@ -1,0 +1,30 @@
+manifest_version = 1
+id = "ember.todo-tree"
+name = "Todo Tree"
+version = "0.1.0"
+description = "Lists TODO, FIXME, HACK, XXX and BUG comments across the project; choose one to jump there."
+publisher = "ember"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Domin-Studio/Ember-Code-Plugins"
+categories = ["productivity"]
+keywords = ["todo", "fixme", "comments", "tasks", "hack"]
+entry = "plugin.wasm"
+permissions = ["workspace.read", "ui.commands", "ui.statusbar"]
+
+[engines]
+ember = ">=0.1.0"
+plugin_api = "0.4"
+
+[[settings]]
+key = "tags"
+type = "string"
+title = "Tags"
+description = "Comma-separated words to find in comments."
+default = "TODO,FIXME,HACK,XXX,BUG"
+
+[[settings]]
+key = "files"
+type = "string"
+title = "Files"
+description = "Which files to search, as a glob. Files ignored by .gitignore are always skipped."
+default = "**/*"
