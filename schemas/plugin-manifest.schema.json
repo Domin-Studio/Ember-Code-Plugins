@@ -132,12 +132,12 @@
       }
     },
     "permissions": {
-      "description": "Capabilities shown to the user before install and enforced by the host.",
+      "description": "Capabilities shown to the user before install and enforced by the host. `net:` names a host (`net:api.example.com`), its subdomains (`net:*.example.com`) or any host (`net:*`); no scheme, port or path (plugin API 0.6).",
       "type": "array",
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^(workspace\\.read|workspace\\.write|fs\\.read:.+|net:[a-z0-9.-]+(:\\d+)?|process:[\\w.-]+|ipc:discord|secrets|terminal\\.run|ui\\.panel|ui\\.statusbar|ui\\.commands|ui\\.modal)$"
+        "pattern": "^(workspace\\.read|workspace\\.write|fs\\.read:.+|net:(\\*|(\\*\\.)?[a-z0-9]([a-z0-9.-]*[a-z0-9])?)|process:[\\w.-]+|ipc:discord|secrets|terminal\\.run|ui\\.panel|ui\\.statusbar|ui\\.commands|ui\\.modal)$"
       }
     },
     "dependencies": {
