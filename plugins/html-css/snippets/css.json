@@ -1,0 +1,74 @@
+{
+  "Flex centre": {
+    "prefix": ["flexcenter", "fcenter"],
+    "description": "Centre children with flexbox",
+    "body": ["display: flex;", "align-items: center;", "justify-content: center;$0"]
+  },
+  "Flex row": {
+    "prefix": ["flexrow", "frow"],
+    "description": "A wrapping row with a gap",
+    "body": ["display: flex;", "flex-wrap: wrap;", "gap: ${1:1rem};$0"]
+  },
+  "Grid columns": {
+    "prefix": ["gridcols", "gcols"],
+    "description": "Responsive grid columns",
+    "body": ["display: grid;", "grid-template-columns: repeat(auto-fill, minmax(${1:240px}, 1fr));", "gap: ${2:1rem};$0"]
+  },
+  "Media query": {
+    "prefix": ["media", "mq"],
+    "description": "A media query",
+    "body": ["@media (${1|max-width,min-width|}: ${2:768px}) {", "\t$0", "}"]
+  },
+  "Dark mode": {
+    "prefix": ["darkmode", "prefers"],
+    "description": "Styles for the dark colour scheme",
+    "body": ["@media (prefers-color-scheme: dark) {", "\t$0", "}"]
+  },
+  "Custom properties": {
+    "prefix": ["root", "vars"],
+    "description": "CSS variables on :root",
+    "body": [":root {", "\t--${1:color-primary}: ${2:#ff6a1a};", "\t$0", "}"]
+  },
+  "Transition": {
+    "prefix": ["transition", "trans"],
+    "description": "A transition",
+    "body": "transition: ${1:all} ${2:150ms} ${3|ease,ease-in-out,ease-out,linear|};$0"
+  },
+  "Keyframes": {
+    "prefix": ["keyframes", "kf"],
+    "description": "A keyframe animation",
+    "body": ["@keyframes ${1:fade-in} {", "\tfrom { ${2:opacity: 0;} }", "\tto { ${3:opacity: 1;} }", "}$0"]
+  },
+  "Visually hidden": {
+    "prefix": ["srOnly", "visuallyhidden"],
+    "description": "Hide visually but keep for screen readers",
+    "body": [
+      "position: absolute;",
+      "width: 1px;",
+      "height: 1px;",
+      "overflow: hidden;",
+      "clip: rect(0 0 0 0);",
+      "white-space: nowrap;$0"
+    ]
+  },
+  "Reset": {
+    "prefix": ["reset", "boxsizing"],
+    "description": "A small modern reset",
+    "body": [
+      "*, *::before, *::after {",
+      "\tbox-sizing: border-box;",
+      "}",
+      "",
+      "body {",
+      "\tmargin: 0;",
+      "\tline-height: 1.5;",
+      "\tfont-family: ${1:system-ui, sans-serif};",
+      "}",
+      "",
+      "img, svg, video {",
+      "\tdisplay: block;",
+      "\tmax-width: 100%;",
+      "}$0"
+    ]
+  }
+}

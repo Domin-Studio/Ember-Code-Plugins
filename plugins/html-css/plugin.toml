@@ -1,0 +1,23 @@
+manifest_version = 1
+id = "ember.html-css"
+name = "HTML & CSS Snippets"
+version = "0.1.0"
+description = "HTML page, forms, tables, meta tags and CSS layout snippets (flexbox, grid, media queries, dark mode, reset)."
+publisher = "ember"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Domin-Studio/Ember-Code-Plugins"
+categories = ["languages", "productivity"]
+keywords = ["html", "css", "snippets", "flexbox", "grid"]
+permissions = []
+
+[engines]
+ember = ">=0.1.0"
+plugin_api = "0.5"
+
+[[snippets]]
+languages = ["html", "ejs", "php", "vue"]
+path = "snippets/html.json"
+
+[[snippets]]
+languages = ["css", "scss", "less"]
+path = "snippets/css.json"

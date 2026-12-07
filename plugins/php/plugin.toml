@@ -1,0 +1,40 @@
+manifest_version = 1
+id = "ember.php"
+name = "PHP"
+version = "0.1.0"
+description = "PHP development server, syntax check, run current file, Composer commands, and PHP snippets (PDO, templates, classes)."
+publisher = "ember"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Domin-Studio/Ember-Code-Plugins"
+categories = ["languages", "productivity"]
+keywords = ["php", "composer", "server", "pdo", "mysql"]
+entry = "plugin.wasm"
+permissions = ["workspace.read", "ui.commands", "terminal.run"]
+
+[engines]
+ember = ">=0.1.0"
+plugin_api = "0.5"
+
+[[settings]]
+key = "php"
+type = "string"
+title = "PHP executable"
+description = "php from PATH by default, or a path such as C:/xampp/php/php.exe."
+
+[[settings]]
+key = "port"
+type = "string"
+title = "Server port"
+description = "Port of the development server (localhost)."
+default = "8000"
+
+[[settings]]
+key = "docroot"
+type = "string"
+title = "Document root"
+description = "Folder the development server serves, relative to the open folder (e.g. public)."
+default = "."
+
+[[snippets]]
+languages = ["php"]
+path = "snippets/php.json"

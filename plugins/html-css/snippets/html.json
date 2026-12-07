@@ -1,0 +1,83 @@
+{
+  "HTML page": {
+    "prefix": ["html5", "doc"],
+    "description": "A complete HTML5 page",
+    "body": [
+      "<!DOCTYPE html>",
+      "<html lang=\"${1:en}\">",
+      "<head>",
+      "\t<meta charset=\"utf-8\">",
+      "\t<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "\t<title>${2:$TM_FILENAME_BASE}</title>",
+      "\t<link rel=\"stylesheet\" href=\"${3:style.css}\">",
+      "</head>",
+      "<body>",
+      "\t$0",
+      "\t<script src=\"${4:script.js}\" defer></script>",
+      "</body>",
+      "</html>"
+    ]
+  },
+  "Stylesheet link": {
+    "prefix": ["link:css", "linkcss"],
+    "description": "Link a stylesheet",
+    "body": "<link rel=\"stylesheet\" href=\"${1:style.css}\">$0"
+  },
+  "Script": {
+    "prefix": ["script:src", "scriptsrc"],
+    "description": "Load a script after the page is parsed",
+    "body": "<script src=\"${1:script.js}\" ${2|defer,type=\"module\"|}></script>$0"
+  },
+  "Social meta tags": {
+    "prefix": ["meta:og", "metaog"],
+    "description": "Open Graph tags for link previews",
+    "body": [
+      "<meta property=\"og:title\" content=\"${1:Title}\">",
+      "<meta property=\"og:description\" content=\"${2:Description}\">",
+      "<meta property=\"og:image\" content=\"${3:https://example.com/preview.png}\">",
+      "<meta property=\"og:url\" content=\"${4:https://example.com/}\">$0"
+    ]
+  },
+  "Form": {
+    "prefix": ["form:post", "formpost"],
+    "description": "A form with a labelled input and a submit button",
+    "body": [
+      "<form action=\"${1:/submit}\" method=\"${2|post,get|}\">",
+      "\t<label for=\"${3:email}\">${4:Email}</label>",
+      "\t<input id=\"${3:email}\" name=\"${3:email}\" type=\"${5|email,text,password,number|}\" required>",
+      "\t<button type=\"submit\">${6:Send}</button>",
+      "</form>$0"
+    ]
+  },
+  "Navigation": {
+    "prefix": ["nav:ul", "navul"],
+    "description": "A navigation list",
+    "body": [
+      "<nav>",
+      "\t<ul>",
+      "\t\t<li><a href=\"${1:/}\">${2:Home}</a></li>",
+      "\t\t<li><a href=\"${3:/about}\">${4:About}</a></li>$0",
+      "\t</ul>",
+      "</nav>"
+    ]
+  },
+  "Table": {
+    "prefix": ["table:head", "tablehead"],
+    "description": "A table with a header row",
+    "body": [
+      "<table>",
+      "\t<thead>",
+      "\t\t<tr><th>${1:Name}</th><th>${2:Value}</th></tr>",
+      "\t</thead>",
+      "\t<tbody>",
+      "\t\t<tr><td>${3}</td><td>${4}</td></tr>$0",
+      "\t</tbody>",
+      "</table>"
+    ]
+  },
+  "Image": {
+    "prefix": ["img:alt", "imgalt"],
+    "description": "An image with alt text and lazy loading",
+    "body": "<img src=\"${1:image.png}\" alt=\"${2:Describe the image}\" loading=\"lazy\" width=\"${3:640}\" height=\"${4:360}\">$0"
+  }
+}

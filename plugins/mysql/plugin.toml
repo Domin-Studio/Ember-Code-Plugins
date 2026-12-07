@@ -1,0 +1,45 @@
+manifest_version = 1
+id = "ember.mysql"
+name = "MySQL"
+version = "0.1.0"
+description = "MySQL shell, run the current .sql file and dump a database from the command palette; plus MySQL snippets."
+publisher = "ember"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Domin-Studio/Ember-Code-Plugins"
+categories = ["databases"]
+keywords = ["mysql", "mariadb", "sql", "database", "mysqldump"]
+entry = "plugin.wasm"
+permissions = ["workspace.read", "ui.commands", "terminal.run"]
+
+[engines]
+ember = ">=0.1.0"
+plugin_api = "0.5"
+
+[[settings]]
+key = "host"
+type = "string"
+title = "Host"
+default = "localhost"
+
+[[settings]]
+key = "port"
+type = "string"
+title = "Port"
+default = "3306"
+
+[[settings]]
+key = "user"
+type = "string"
+title = "User"
+description = "The password is asked for in the terminal each time and is never stored."
+default = "root"
+
+[[settings]]
+key = "database"
+type = "string"
+title = "Database"
+description = "Opened by the shell and used by Run and Dump. Optional for the shell."
+
+[[snippets]]
+languages = ["sql"]
+path = "snippets/mysql.json"

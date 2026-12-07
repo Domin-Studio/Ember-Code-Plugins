@@ -1,0 +1,134 @@
+{
+  "Bot client": {
+    "prefix": ["djs-client", "dclient"],
+    "description": "discord.js v14 client that logs in with the token from the environment",
+    "body": [
+      "const { Client, Events, GatewayIntentBits } = require('discord.js');",
+      "",
+      "const client = new Client({",
+      "\tintents: [GatewayIntentBits.Guilds${1:, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent}],",
+      "});",
+      "",
+      "client.once(Events.ClientReady, (ready) => {",
+      "\tconsole.log(`Logged in as \\${ready.user.tag}`);",
+      "});",
+      "",
+      "$0",
+      "client.login(process.env.${2:DISCORD_TOKEN});"
+    ]
+  },
+  "Event listener": {
+    "prefix": ["djs-on", "don"],
+    "description": "Listen to a client event",
+    "body": [
+      "client.on(Events.${1|MessageCreate,InteractionCreate,GuildMemberAdd,GuildMemberRemove,MessageReactionAdd,VoiceStateUpdate|}, async (${2:event}) => {",
+      "\t$0",
+      "});"
+    ]
+  },
+  "Message handler": {
+    "prefix": ["djs-message", "dmsg"],
+    "description": "Reply to messages that start with a prefix (needs the MessageContent intent)",
+    "body": [
+      "client.on(Events.MessageCreate, async (message) => {",
+      "\tif (message.author.bot || !message.content.startsWith('${1:!}')) return;",
+      "\tconst [command, ...args] = message.content.slice(${2:1}).trim().split(/\\s+/);",
+      "\tif (command === '${3:ping}') {",
+      "\t\tawait message.reply('${4:Pong!}');",
+      "\t}$0",
+      "});"
+    ]
+  },
+  "Slash command module": {
+    "prefix": ["djs-slash", "dslash"],
+    "description": "A slash command file with data and execute",
+    "body": [
+      "const { SlashCommandBuilder } = require('discord.js');",
+      "",
+      "module.exports = {",
+      "\tdata: new SlashCommandBuilder()",
+      "\t\t.setName('${1:$TM_FILENAME_BASE}')",
+      "\t\t.setDescription('${2:Describe the command}')$3,",
+      "\tasync execute(interaction) {",
+      "\t\t${0:await interaction.reply('Hello!');}",
+      "\t},",
+      "};"
+    ]
+  },
+  "Slash command option": {
+    "prefix": ["djs-option", "dopt"],
+    "description": "Add an option to a SlashCommandBuilder",
+    "body": [
+      ".add${1|String,Integer,Boolean,User,Channel,Role,Number,Attachment|}Option((option) =>",
+      "\toption.setName('${2:name}').setDescription('${3:What it is}').setRequired(${4|true,false|}),",
+      ")"
+    ]
+  },
+  "Interaction handler": {
+    "prefix": ["djs-interaction", "dint"],
+    "description": "Route chat input commands to their modules",
+    "body": [
+      "client.on(Events.InteractionCreate, async (interaction) => {",
+      "\tif (!interaction.isChatInputCommand()) return;",
+      "\tconst command = ${1:client.commands}.get(interaction.commandName);",
+      "\tif (!command) return;",
+      "\ttry {",
+      "\t\tawait command.execute(interaction);",
+      "\t} catch (error) {",
+      "\t\tconsole.error(error);",
+      "\t\tconst reply = { content: '${2:Something went wrong.}', ephemeral: true };",
+      "\t\tif (interaction.replied || interaction.deferred) await interaction.followUp(reply);",
+      "\t\telse await interaction.reply(reply);",
+      "\t}",
+      "});"
+    ]
+  },
+  "Deploy commands": {
+    "prefix": ["djs-deploy", "ddeploy"],
+    "description": "Register slash commands with the REST API",
+    "body": [
+      "const { REST, Routes } = require('discord.js');",
+      "",
+      "const rest = new REST().setToken(process.env.${1:DISCORD_TOKEN});",
+      "",
+      "(async () => {",
+      "\tconst body = ${2:commands}.map((command) => command.data.toJSON());",
+      "\tawait rest.put(Routes.${3:applicationCommands(process.env.CLIENT_ID)}, { body });",
+      "\tconsole.log(`Registered \\${body.length} commands.`);",
+      "})().catch(console.error);"
+    ]
+  },
+  "Embed": {
+    "prefix": ["djs-embed", "dembed"],
+    "description": "An EmbedBuilder",
+    "body": [
+      "const embed = new EmbedBuilder()",
+      "\t.setColor(${1:0x5865f2})",
+      "\t.setTitle('${2:Title}')",
+      "\t.setDescription('${3:Description}')",
+      "\t.addFields({ name: '${4:Field}', value: '${5:Value}', inline: ${6|true,false|} })",
+      "\t.setTimestamp();",
+      "$0"
+    ]
+  },
+  "Buttons row": {
+    "prefix": ["djs-buttons", "dbtn"],
+    "description": "An action row with buttons",
+    "body": [
+      "const row = new ActionRowBuilder().addComponents(",
+      "\tnew ButtonBuilder().setCustomId('${1:confirm}').setLabel('${2:Confirm}').setStyle(ButtonStyle.${3|Primary,Success,Danger,Secondary|}),",
+      "\tnew ButtonBuilder().setCustomId('${4:cancel}').setLabel('${5:Cancel}').setStyle(ButtonStyle.Secondary),",
+      ");",
+      "$0"
+    ]
+  },
+  "Defer and edit reply": {
+    "prefix": ["djs-defer", "ddefer"],
+    "description": "Defer a slow interaction, then edit the reply",
+    "body": [
+      "await interaction.deferReply(${1:{ ephemeral: true }});",
+      "$0",
+      "await interaction.editReply('${2:Done.}');"
+    ]
+  }
+}
