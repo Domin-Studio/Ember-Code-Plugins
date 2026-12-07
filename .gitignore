@@ -1,3 +1,4 @@
 target/
 plugin.wasm
 *.ember-plugin
+preview.html
