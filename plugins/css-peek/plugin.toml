@@ -1,0 +1,30 @@
+manifest_version = 1
+id = "ember.css-peek"
+name = "CSS Peek"
+version = "0.1.0"
+description = "Hover a class or id in HTML, JSX/TSX or Vue to see its CSS rules; F12 jumps to the rule."
+publisher = "ember"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Domin-Studio/Ember-Code-Plugins"
+categories = ["productivity"]
+keywords = ["css", "html", "class", "peek", "definition"]
+entry = "plugin.wasm"
+permissions = ["workspace.read"]
+
+[engines]
+ember = ">=0.1.0"
+plugin_api = "0.3"
+
+[[settings]]
+key = "hover"
+type = "boolean"
+title = "Show rules on hover"
+description = "Show the matching CSS rules when hovering a class or id."
+default = true
+
+[[settings]]
+key = "stylesheets"
+type = "string"
+title = "Stylesheets"
+description = "Which files to search, as a glob in the open folder."
+default = "**/*.{css,scss,sass,less}"

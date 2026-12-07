@@ -1,0 +1,31 @@
+manifest_version = 1
+id = "ember.python"
+name = "Python"
+version = "0.1.0"
+description = "Python virtual environments, Run Python File, REPL, pytest and pip commands, and Ruff linting."
+publisher = "ember"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Domin-Studio/Ember-Code-Plugins"
+categories = ["languages", "testing"]
+keywords = ["python", "venv", "pytest", "ruff", "pip"]
+entry = "plugin.wasm"
+permissions = ["workspace.read", "ui.commands", "ui.statusbar", "terminal.run", "process:ruff"]
+
+[engines]
+ember = ">=0.1.0"
+plugin_api = "0.3"
+
+[[settings]]
+key = "interpreter"
+type = "string"
+title = "Python interpreter"
+description = "Path to python, or empty to use the project's .venv / venv / env, else python from PATH."
+
+# Ruff (if installed: pip install ruff) adds fast lint problems and fixes next to Pyright.
+# Without it nothing is shown, so no install hint.
+[[language_servers]]
+name = "Ruff"
+command = "ruff"
+args = ["server"]
+languages = ["python"]
+additional = true
