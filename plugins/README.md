@@ -15,4 +15,6 @@ folder contains:
 | [`claude-code`](claude-code) | Runs Anthropic's Claude Code in a terminal tab |
 | [`eslint`](eslint) | ESLint problems and fixes (runs the project's ESLint language server) |
 | [`prettier`](prettier) | Formats with the project's Prettier |
+| [`css-peek`](css-peek) | Hover / Go to Definition from HTML classes and ids to CSS rules |
+| [`python`](python) | Virtual environments, Run Python File, REPL, pytest, pip, Ruff |
 | [`ember-icons`](ember-icons) | File and folder icon theme (drawn by `tools/generate.py`) |

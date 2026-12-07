@@ -1,0 +1,108 @@
+// The Ember Code plugin API, version 0.3. Plugins are WebAssembly components
+// that import `host` (and, since 0.2, `integrations`) and export `plugin`;
+// since 0.3 they may also export `language` (the `language-extension` world).
+// They get no WASI: no files, network, clock or environment except what the
+// host provides, and the host checks the permissions the user granted.
+// The package version stays 0.1.0 so plugins built for API 0.1 keep linking;
+// 0.2 added the `integrations` interface, 0.3 `find-files` and `language`.
+package ember:plugin@0.1.0;
+
+interface host {
+    /// Writes a line to the Ember Code log. Always allowed.
+    log: func(message: string);
+
+    /// Shows a notification. Always allowed (rate-limited by the host).
+    notify: func(message: string, is-error: bool);
+
+    /// Sets this plugin's status-bar text; empty hides it. Needs `ui.statusbar`.
+    set-status: func(text: string);
+
+    /// The active file, relative to the open folder. Needs `workspace.read`.
+    active-file: func() -> option<string>;
+
+    /// Reads a UTF-8 file inside the open folder (relative path). Needs `workspace.read`.
+    read-file: func(path: string) -> result<string, string>;
+}
+
+interface plugin {
+    record command {
+        /// Unique within the plugin, e.g. "count-lines".
+        id: string,
+        /// Shown in the command palette as "<Plugin name>: <title>".
+        title: string,
+    }
+
+    /// Called once after loading. Returns the commands to add to the palette
+    /// (only kept if the plugin has `ui.commands`).
+    activate: func() -> list<command>;
+
+    /// One of this plugin's commands was chosen.
+    run-command: func(id: string) -> result<_, string>;
+
+    /// The active editor changed (relative path, if it's inside the folder).
+    active-file-changed: func(path: option<string>);
+}
+
+/// Added in plugin API 0.2: things the host does on the plugin's behalf,
+/// each behind a permission. The plugin itself still has no sockets,
+/// processes or files.
+interface integrations {
+    /// Sets this plugin's Discord Rich Presence through the local Discord app,
+    /// for the Discord application `client-id`. Needs `ipc:discord`.
+    discord-set-activity: func(client-id: string, details: string, state: string) -> result<_, string>;
+
+    /// Clears this plugin's Discord presence. Needs `ipc:discord`.
+    discord-clear: func();
+
+    /// Opens a terminal tab running `program` (looked up on PATH) with `args`,
+    /// in the open folder. Needs `terminal.run`.
+    open-terminal: func(title: string, program: string, args: list<string>) -> result<_, string>;
+
+    /// A value from this plugin's own settings — `[plugins."<plugin id>"]` in
+    /// settings.toml — as text. Always allowed (only its own section).
+    get-config: func(key: string) -> option<string>;
+
+    /// The open folder's name. Needs `workspace.read`.
+    workspace-name: func() -> option<string>;
+
+    /// Files in the open folder matching a glob such as `**/*.{css,scss}`
+    /// (relative paths, at most `limit`, skipping what .gitignore ignores).
+    /// Needs `workspace.read`. Added in 0.3.
+    find-files: func(pattern: string, limit: u32) -> list<string>;
+}
+
+/// Added in plugin API 0.3: answers for the editor's language features.
+/// Positions are 0-based lines and columns counted in characters.
+interface language {
+    record location {
+        /// Relative to the open folder.
+        path: string,
+        line: u32,
+        column: u32,
+        end-line: u32,
+        end-column: u32,
+    }
+
+    /// The language ids this plugin answers for, e.g. ["html", "vue"].
+    languages: func() -> list<string>;
+
+    /// Where the symbol at the position is defined (empty: nothing found).
+    definition: func(path: string, text: string, line: u32, column: u32) -> list<location>;
+
+    /// Text to show when hovering the position (plain text or Markdown).
+    hover: func(path: string, text: string, line: u32, column: u32) -> option<string>;
+}
+
+world extension {
+    import host;
+    import integrations;
+    export plugin;
+}
+
+/// A plugin that also answers language features.
+world language-extension {
+    import host;
+    import integrations;
+    export plugin;
+    export language;
+}
